@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d19"><title>Open Game — GLOBAL ARCADE</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080d19;color:#f3f6ff;font-family:system-ui,Arial}body{display:flex;flex-direction:column;min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#111d31;border-bottom:1px solid #334967}.brand{font-size:12px;font-weight:900;letter-spacing:.15em;color:#9cc3ff;text-decoration:none}.title{font-weight:800}.links{display:flex;gap:12px;align-items:center}.links a{color:#9cc3ff;font-size:13px}.frame-wrap{flex:1;min-height:0;padding:12px}.frame-wrap iframe{width:100%;height:calc(100vh - 104px);min-height:520px;border:1px solid #334967;border-radius:12px;background:#101827}.note{text-align:center;color:#91a1ba;font-size:11px;padding:8px 14px}.fallback{color:#9cc3ff}
+</style></head><body>
+<header class="top"><a class="brand" href="../../index.html">GLOBAL ARCADE</a><div class="title" id="gameTitle">Open-source game</div><div class="links"><a id="direct" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a><a href="../../index.html">Back to library ←</a></div></header>
+<main class="frame-wrap"><iframe id="gameFrame" title="Open-source browser game" allow="fullscreen; autoplay; gamepad; pointer-lock" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
+<footer class="note">This game is hosted by the original open-source project. If it does not load here, use “Open in new tab”. <span class="fallback">Source: Arcade 100 · MIT License</span></footer>
+<script>
+const allowed=["01-flappy-bird","02-snake","03-breakout","04-pong","05-tetris","06-memory-match","07-whack-a-mole","08-minesweeper","09-2048","10-tic-tac-toe-ai","11-simon-says","14-frogger","15-doodle-jump","17-lunar-lander","18-helicopter","19-stack-tower","20-piano-tiles","21-connect-four","22-hangman","23-wordle-clone","24-reaction-timer","25-maze-runner","26-pacman-lite","27-typing-racer","28-rock-paper-scissors","29-guess-number","31-sliding-puzzle","32-lights-out","33-sudoku","35-reversi","36-gomoku","37-checkers","38-bubble-shooter","39-air-hockey","40-catch-falling","41-dodger","42-endless-runner","43-ski-slope","44-fishing","47-basketball","48-penalty-kicks","49-mini-golf","50-bowling","52-car-dodger","53-crossy-road","54-submarine","55-balloon-pop","56-cookie-clicker","57-button-masher","58-rhythm-tap","59-dance-arrows","60-math-sprint","61-word-scramble","62-flags-quiz","63-knight-tour","64-pipe-connect","65-color-flood","66-chain-reaction","67-gravity-flip","68-pixel-painter","69-etch-sketch","70-falling-sand","71-tower-defense","72-pinball","73-curling","74-pool-lite","75-train-switcher","76-fireworks","77-farm-clicker","78-capitals-quiz","79-tangram","80-jigsaw","81-orbit-dodge","82-rocket-escape","83-shadow-guess","84-emoji-match","85-solitaire-golf","87-dice-battle","88-snake-maze","89-bounce-ball","90-ice-breaker","91-volcano-escape","92-treasure-dive","93-bug-squash","94-ghost-catch","95-laser-reflect","96-uno-colors","97-math-blocks","99-kite-flyer","100-worm-game"];
+const slug=new URLSearchParams(location.search).get('game');
+const valid=allowed.includes(slug);
+const frame=document.getElementById('gameFrame');
+const title=document.getElementById('gameTitle');
+const direct=document.getElementById('direct');
+if(valid){
+ const url='https://100-games.pages.dev/'+slug+'/';
+ frame.src=url; direct.href=url; title.textContent=slug.replace(/^\d+-/,'').replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase());
+}else{
+ title.textContent='Game not found';
+ frame.remove();
+ direct.href='https://100-games.pages.dev/';
+}
+</script></body></html>
