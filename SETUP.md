@@ -1,23 +1,32 @@
 # GLOBAL ARCADE setup guide
 
-## Features included in the site
+## Current setup status
+- Supabase project: `global-arcade` (created and active).
+- The `public.leaderboard` table has been created.
+- Row Level Security (RLS) is enabled.
+- Public read access is limited to leaderboard rows; signed-in users can insert/update only their own row.
+- The website's public Supabase URL and publishable key are now configured in `index.html` and `play.html`.
+
+## Features
 - Responsive game portal with 10 mini-games.
 - Local player card with XP, coins and level.
 - Favorites saved in this browser.
-- Account and global leaderboard integration prepared for Supabase.
+- Supabase email/password account integration.
+- Shared leaderboard backed by Supabase.
 
-## Enable real accounts and worldwide rankings
-GitHub Pages hosts static files. It cannot securely store accounts or shared scores by itself. Use Supabase for the database and authentication.
+## First test
+1. Open https://playglobalgames.github.io/global-arcade/ after GitHub Pages finishes publishing the latest commit.
+2. Use a nickname rather than your real name.
+3. Open **Sign in / Register** and create an account with an email address you are allowed to use. Do not share passwords in chat.
+4. If email confirmation is enabled, check the inbox for the confirmation message before signing in.
+5. Play a game and check whether your XP/coins appear in the leaderboard.
 
-1. Create a project at https://supabase.com/ (use an email/account you are allowed to use; do not share passwords in chat).
-2. In the Supabase dashboard, open SQL Editor and run all SQL from `supabase.sql`.
-3. Open Project Settings > API. Copy the Project URL and the publishable/anon key. Never use a service_role or secret key in a website.
-4. In `index.html` and `play.html`, replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY` with those two public client values.
-5. In Authentication settings, configure the site URL as `https://playglobalgames.github.io` and add `https://playglobalgames.github.io/global-arcade/**` to allowed redirect URLs if required.
-6. Commit the changed files. Then create an account on the live site and test sign-in.
+## Supabase settings
+- Project URL and publishable key are already configured in the site.
+- The publishable key is intended for browser use. Never put a `service_role` or secret key in website code.
+- Authentication URL settings should include the site URL `https://playglobalgames.github.io/global-arcade/` and the allowed redirect URL `https://playglobalgames.github.io/global-arcade/**` if your Auth settings require it.
 
 ## Important limitations
-- Until Supabase is configured, XP, coins, favorites and the player card are saved only in the current browser/device. They are not shared between devices.
-- Global leaderboard data becomes available after Supabase is configured and the table exists.
-- Client-side scores can be manipulated. This starter leaderboard is suitable for learning and a small project, not a cheat-proof competitive ranking. A production leaderboard needs server-side score validation, rate limits and moderation.
+- Until signed in and synced, XP, coins, favorites and the player card are saved only in the current browser/device.
+- Client-side scores can be manipulated. This starter leaderboard is for learning and testing, not a cheat-proof competitive ranking. A production leaderboard needs server-side score validation, rate limits and moderation.
 - Do not collect real names, addresses, school information or other unnecessary personal details. Use a nickname. Review Supabase and GitHub terms and ask a parent/guardian for help with account setup if needed.
